@@ -128,10 +128,10 @@ public class MenuItem {
 
         final String finalMaterial = lowercaseStringMaterial;
         final ItemHook pluginHook = plugin.getItemHooks().values()
-            .stream()
-            .filter(x -> finalMaterial.startsWith(x.getPrefix()))
-            .findFirst()
-            .orElse(null);
+                .stream()
+                .filter(x -> finalMaterial.startsWith(x.getPrefix()))
+                .findFirst()
+                .orElse(null);
 
         if (pluginHook != null) {
             itemStack = pluginHook.getItem(
@@ -511,6 +511,8 @@ public class MenuItem {
                 .flatMap(Arrays::stream)
                 .map(line -> line.split("\\\\n"))
                 .flatMap(Arrays::stream)
+                // Placeholder trả về <ignored> => bỏ hẳn dòng lore đó
+                .filter(line -> !StringUtils.containsIgnored(line))
                 .map(line -> StringUtils.colorItemText(line, suppressDefaultItalics))
                 .collect(Collectors.toList());
     }
